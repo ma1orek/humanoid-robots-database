@@ -1,0 +1,26 @@
+name: Correct a robot specification
+description: Help other readers identify the exact model and check the specification against a primary source.
+title: "Data correction: "
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Model record
+      description: Link to the MERA model record, or enter its catalogue ID.
+      placeholder: https://merarobotics.com/api/robots/omron-ld-60
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+      description: Include the field, reported value, proposed correction and unit. Specify the hardware revision or operating conditions where relevant.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Link to the manufacturer specification, manual or original research publication. Include a page or table number in your explanation when available.
+    validations:
+      required: true
