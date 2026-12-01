@@ -1,8 +1,17 @@
-# Humanoid Robots Database
+# MERA Open Robot Database
 
-An open dataset of humanoid robot models from manufacturers worldwide: manufacturer, country, height, mass, payload, degrees of freedom, speed, runtime, launch year, status, the source of the specification and links to the model pages in up to 54 languages.
+Compare humanoid robots, quadrupeds, robot arms and cobots, and dexterous hands from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
 
-Maintained by [MERA Robotics](https://merarobotics.com), a technology company from Warsaw, Poland. Licence: [CC BY 4.0](LICENSE). Please credit **"MERA Robotics, merarobotics.com"** and link to the [humanoid catalogue](https://merarobotics.com/blog/humanoids).
+| What are you comparing? | Catalogue | API example |
+| --- | --- | --- |
+| Humanoid height, mass and degrees of freedom | [Humanoids](https://merarobotics.com/blog/humanoids) | [Humanoid models](https://merarobotics.com/api/robots?category=humanoid) |
+| Quadruped payload and battery runtime | [Quadrupeds](https://merarobotics.com/blog/quadrupeds) | [Quadruped models](https://merarobotics.com/api/robots?category=quadruped) |
+| Arm reach, payload and repeatability | [Arms and cobots](https://merarobotics.com/blog/robot-arms) | [Arm models](https://merarobotics.com/api/robots?category=arm) |
+| Finger count, grip force and articulation | [Robot hands](https://merarobotics.com/blog/robot-hands) | [Hand models with Japanese page links](https://merarobotics.com/api/robots?category=hand&lang=ja) |
+
+Use the source link and review date on each record to check the original measurement. A missing value is null in JSON and an empty cell in CSV. The country field identifies the manufacturer. For distribution or rental availability, consult the provider separately.
+
+Maintained by [MERA Robotics](https://merarobotics.com), a technology company from Warsaw, Poland. Licence: [CC BY 4.0](LICENSE). Please credit **"MERA Robotics, merarobotics.com"** and link to the [data and methodology page](https://merarobotics.com/en/data/).
 
 This describes the market. It is not a MERA offer or stock. The dataset contains **no prices** and **no manufacturer photos**. Specifications come from manufacturer pages and may change: confirm them with the manufacturer before you buy.
 
@@ -12,7 +21,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 | --- | --- |
 | [`data/humanoids.json`](data/humanoids.json) | The whole dataset: a `meta` block (licence, attribution, field descriptions) and a `models` array |
 | [`data/humanoids.csv`](data/humanoids.csv) | The same models as one table (UTF-8, RFC 4180, empty cell = no value), with one `url_<language code>` column per language |
-| [`data/robots.json`](data/robots.json) | All robot categories in one dataset (humanoid robots and quadruped robots, more categories as they are added): the humanoid fields plus `category`, `length_cm`, `width_cm`, `ip_rating` and `use` |
+| [`data/robots.json`](data/robots.json) | All supported categories with model-specific fields, sources and language links |
 | [`data/robots.csv`](data/robots.csv) | The same as one table, with a `category` column and uses separated by semicolons |
 | [`CITATION.cff`](CITATION.cff) | Citation metadata (GitHub shows a "Cite this repository" button) |
 | [`huggingface/README.md`](huggingface/README.md) | Dataset card for Hugging Face |
@@ -80,12 +89,12 @@ console.log(meta.license, models.length);
 
 ## How to cite
 
-> MERA Robotics (2026). Humanoid Robots Database. https://merarobotics.com/en/data/ (CC BY 4.0)
+> MERA Robotics (2026). MERA Open Robot Database. https://merarobotics.com/en/data/ (CC BY 4.0)
 
 ```bibtex
 @misc{mera_humanoid_robots_database,
   author       = {{MERA Robotics}},
-  title        = {Humanoid Robots Database},
+  title        = {MERA Open Robot Database},
   year         = {2026},
   url          = {https://merarobotics.com/en/data/},
   howpublished = {\url{https://github.com/ma1orek/humanoid-robots-database}},
