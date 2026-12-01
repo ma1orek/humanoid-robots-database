@@ -2,12 +2,14 @@
 
 Compare humanoid robots, quadrupeds, robot arms and cobots, and dexterous hands from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
 
-| What are you comparing? | Catalogue | API example |
-| --- | --- | --- |
-| Humanoid height, mass and degrees of freedom | [Humanoids](https://merarobotics.com/blog/humanoids) | [Humanoid models](https://merarobotics.com/api/robots?category=humanoid) |
-| Quadruped payload and battery runtime | [Quadrupeds](https://merarobotics.com/blog/quadrupeds) | [Quadruped models](https://merarobotics.com/api/robots?category=quadruped) |
-| Arm reach, payload and repeatability | [Arms and cobots](https://merarobotics.com/blog/robot-arms) | [Arm models](https://merarobotics.com/api/robots?category=arm) |
-| Finger count, grip force and articulation | [Robot hands](https://merarobotics.com/blog/robot-hands) | [Hand models with Japanese page links](https://merarobotics.com/api/robots?category=hand&lang=ja) |
+| What are you comparing? | Catalogue | CSV on GitHub | API example |
+| --- | --- | --- | --- |
+| Humanoid height, mass and degrees of freedom | [Humanoids](https://merarobotics.com/blog/humanoids) | [Humanoids CSV](data/humanoids.csv) | [Humanoid models](https://merarobotics.com/api/robots?category=humanoid) |
+| Quadruped payload and battery runtime | [Quadrupeds](https://merarobotics.com/blog/quadrupeds) | [Quadrupeds CSV](data/quadruped-robots.csv) | [Payload, runtime and sources](https://merarobotics.com/api/robots?category=quadruped&fields=name,payload_kg,runtime_h,source,verified) |
+| Cobot reach, payload and repeatability | [Arms and cobots](https://merarobotics.com/blog/robot-arms) | [Arms and cobots CSV](data/robot-arms-and-cobots.csv) | [Arm specifications and cobot flag](https://merarobotics.com/api/robots?category=arm&fields=name,cobot,reach_mm,payload_kg,repeatability_mm,source,verified) |
+| Hand degrees of freedom, actuator count and drive mechanism | [Robot hands](https://merarobotics.com/blog/robot-hands) | [Dexterous hands CSV](data/robot-hands.csv) | [Hand mechanisms and sources](https://merarobotics.com/api/robots?category=hand&fields=name,dof,actuators,drive,source,verified) |
+
+For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv) or [hands](https://merarobotics.com/data/categories/hand/robots.csv) export.
 
 Use the source link and review date on each record to check the original measurement. A missing value is null in JSON and an empty cell in CSV. The country field identifies the manufacturer. For distribution or rental availability, consult the provider separately.
 
@@ -19,7 +21,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 
 | File | What it is |
 | --- | --- |
-| [`data/humanoids.json`](data/humanoids.json) | The whole dataset: a `meta` block (licence, attribution, field descriptions) and a `models` array |
+| [`data/humanoids.json`](data/humanoids.json) | The humanoid series: a `meta` block (licence, attribution, field descriptions) and a `models` array |
 | [`data/humanoids.csv`](data/humanoids.csv) | The same models as one table (UTF-8, RFC 4180, empty cell = no value), with one `url_<language code>` column per language |
 | [`data/robots.json`](data/robots.json) | All supported categories with model-specific fields, sources and language links |
 | [`data/robots.csv`](data/robots.csv) | The same as one table, with a `category` column and uses separated by semicolons |
@@ -27,7 +29,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 | [`huggingface/README.md`](huggingface/README.md) | Dataset card for Hugging Face |
 | [`kaggle/dataset-metadata.json`](kaggle/dataset-metadata.json) | Metadata for Kaggle |
 
-The files here are copied automatically from the production site by a [GitHub Action](.github/workflows/update-data.yml) once a day. The live versions are:
+A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The hand, arm and quadruped files contain the corresponding rows from `robots.csv`, preserving all columns and sources. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
 
 - JSON: <https://merarobotics.com/data/humanoids.json>
 - CSV: <https://merarobotics.com/data/humanoids.csv>
@@ -46,6 +48,8 @@ The files here are copied automatically from the production site by a [GitHub Ac
 | `status` | `shipping`, `preorder`, `research`, `in-development`, `unconfirmed` or `obsolete`; `status_label` is the English label |
 | `release_year` | Year of the first public presentation or launch |
 | `height_cm`, `weight_kg`, `payload_kg` | Height, mass and payload as stated by the manufacturer |
+| `drive`, `actuators`, `fingers` | Hand drive mechanism, number of active joints, and finger count |
+| `cobot`, `reach_mm`, `repeatability_mm` | Collaborative-arm flag, maximum reach and pose repeatability in millimetres |
 | `dof` | Degrees of freedom as stated by the manufacturer (configurations differ) |
 | `speed_ms`, `runtime_h` | Speed in metres per second and battery runtime in hours |
 | `manufacturer_url` | Manufacturer page of the model |
@@ -66,7 +70,7 @@ curl "https://merarobotics.com/api/humanoids?manufacturer=Unitree&lang=de"
 # one model with its page addresses in every language
 curl "https://merarobotics.com/api/humanoids/unitree-g1"
 
-# all categories (category: humanoid or quadruped; also use, e.g. inspection)
+# all categories (category: humanoid, quadruped, arm or hand; example use: inspection)
 curl "https://merarobotics.com/api/robots?category=quadruped&use=inspection"
 curl "https://merarobotics.com/api/robots/boston-dynamics-spot"
 ```
