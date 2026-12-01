@@ -24,16 +24,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 120 -o tmp/robots.json https://merarobotics.com/data/robots.json
           curl --fail --silent --show-error --location --retry 3 --max-time 120 -o tmp/robots.csv https://merarobotics.com/data/robots.csv
 
-      - name: Check the download before it replaces the data
-        run: |
-          jq -e '.meta.license == "CC BY 4.0" and .meta.attribution == "MERA Robotics, merarobotics.com" and (.models | length) > 300' tmp/humanoids.json
-          # no price, image or video fields may ever appear
-          if jq -r '.models[0] | keys[]' tmp/humanoids.json | grep -Eiq 'price|image|youtube|usd'; then echo "unexpected field in the dataset"; exit 1; fi
-          # all categories: the same licence, more models than the humanoid file, every model has a category, no price fields
-          jq -e '.meta.license == "CC BY 4.0" and (.models | length) > 300 and all(.models[]; .category != null)' tmp/robots.json
-          if jq -r '.models[0] | keys[]' tmp/robots.json | grep -Eiq 'price|image|youtube|usd'; then echo "unexpected field in robots.json"; exit 1; fi
-
-      - name: Verify JSON and CSV model ids and export category files
+      - name: Validate the public datasets and export category files
         run: python3 scripts/export_category_csv.py tmp
 
       - name: Replace the data and commit if it changed
@@ -44,9 +35,11 @@ jobs:
           cp tmp/robots.json data/robots.json
           cp tmp/robots.csv data/robots.csv
           cp tmp/robot-hands.csv tmp/robot-arms-and-cobots.csv tmp/quadruped-robots.csv data/
+          cp tmp/autonomous-mobile-robots.csv tmp/industrial-exoskeletons.csv tmp/service-robots.csv data/
           rm -rf tmp
           git add -- data/humanoids.json data/humanoids.csv data/robots.json data/robots.csv \
-            data/robot-hands.csv data/robot-arms-and-cobots.csv data/quadruped-robots.csv
+            data/robot-hands.csv data/robot-arms-and-cobots.csv data/quadruped-robots.csv \
+            data/autonomous-mobile-robots.csv data/industrial-exoskeletons.csv data/service-robots.csv
           if ! git diff --cached --quiet -- data; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -3,15 +3,28 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
 CATEGORY_FILES = {
+    "mobile": "autonomous-mobile-robots.csv",
+    "exoskeleton": "industrial-exoskeletons.csv",
+    "service": "service-robots.csv",
     "hand": "robot-hands.csv",
     "arm": "robot-arms-and-cobots.csv",
     "quadruped": "quadruped-robots.csv",
 }
+
+
+EXCLUDED_COLUMNS = re.compile(r"price|image|youtube|usd", re.IGNORECASE)
+
+
+def verify_columns(columns, source):
+    excluded = sorted(name for name in columns if EXCLUDED_COLUMNS.search(name))
+    if excluded:
+        raise ValueError(f"{source}: fields outside the public dataset: {', '.join(excluded)}")
 
 
 def model_index(rows, source, humanoids=False):
@@ -29,12 +42,19 @@ def read_pair(directory, dataset):
     json_file = directory / f"{dataset}.json"
     csv_file = directory / f"{dataset}.csv"
     with json_file.open(encoding="utf-8-sig") as stream:
-        models = json.load(stream)["models"]
+        document = json.load(stream)
+    meta, models = document["meta"], document["models"]
+    if meta.get("license") != "CC BY 4.0" or meta.get("attribution") != "MERA Robotics, merarobotics.com":
+        raise ValueError(f"{json_file}: unexpected license or attribution")
+    if len(models) <= 300 or len(models) != meta.get("model_count"):
+        raise ValueError(f"{json_file}: unexpected model count")
+    verify_columns({field for model in models for field in model}, json_file)
     with csv_file.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         fields = reader.fieldnames or []
         if len(set(fields)) != len(fields) or "id" not in fields:
             raise ValueError(f"{csv_file}: invalid CSV header")
+        verify_columns(fields, csv_file)
         rows = list(reader)
     if any(None in row or None in row.values() for row in rows):
         raise ValueError(f"{csv_file}: a row has a different number of cells than the header")

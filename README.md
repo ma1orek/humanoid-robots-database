@@ -1,6 +1,6 @@
 # MERA Open Robot Database
 
-Compare humanoid robots, quadrupeds, robot arms and cobots, and dexterous hands from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
+Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and service robots from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
 
 | What are you comparing? | Catalogue | CSV on GitHub | API example |
 | --- | --- | --- | --- |
@@ -8,6 +8,11 @@ Compare humanoid robots, quadrupeds, robot arms and cobots, and dexterous hands 
 | Quadruped payload and battery runtime | [Quadrupeds](https://merarobotics.com/blog/quadrupeds) | [Quadrupeds CSV](data/quadruped-robots.csv) | [Payload, runtime and sources](https://merarobotics.com/api/robots?category=quadruped&fields=name,payload_kg,runtime_h,source,verified) |
 | Cobot reach, payload and repeatability | [Arms and cobots](https://merarobotics.com/blog/robot-arms) | [Arms and cobots CSV](data/robot-arms-and-cobots.csv) | [Arm specifications and cobot flag](https://merarobotics.com/api/robots?category=arm&fields=name,cobot,reach_mm,payload_kg,repeatability_mm,source,verified) |
 | Hand degrees of freedom, actuator count and drive mechanism | [Robot hands](https://merarobotics.com/blog/robot-hands) | [Dexterous hands CSV](data/robot-hands.csv) | [Hand mechanisms and sources](https://merarobotics.com/api/robots?category=hand&fields=name,dof,actuators,drive,source,verified) |
+| Mobile base payload, speed and footprint | [Autonomous mobile robots](https://merarobotics.com/blog/mobile-robots) | [AMR CSV](data/autonomous-mobile-robots.csv) | [Platform specifications](https://merarobotics.com/api/robots?category=mobile&fields=name,payload_kg,speed_ms,dimensions_source,source) |
+| Movement assisted, power source and mass by size | [Industrial exoskeletons](https://merarobotics.com/blog/exoskeletons) | [Exoskeleton CSV](data/industrial-exoskeletons.csv) | [Manufacturer data](https://merarobotics.com/api/robots?category=exoskeleton&fields=name,supported_motion,power_type,weight_kg,weight_by_size_kg,source) |
+| Tray load, total payload and minimum passage width | [Service robots](https://merarobotics.com/blog/service-robots) | [Service robots CSV](data/service-robots.csv) | [Service robot specifications](https://merarobotics.com/api/robots?category=service&fields=name,payload_kg,tray_payload_kg,min_passage_cm,source) |
+
+Each released comparison refers to a specific Git revision. Read the [change history](https://merarobotics.com/en/data/#history) or subscribe to the [Atom feed](https://merarobotics.com/data/history/atom.xml). The dates in the feed refer to database edits.
 
 For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv) or [hands](https://merarobotics.com/data/categories/hand/robots.csv) export.
 
@@ -70,7 +75,7 @@ curl "https://merarobotics.com/api/humanoids?manufacturer=Unitree&lang=de"
 # one model with its page addresses in every language
 curl "https://merarobotics.com/api/humanoids/unitree-g1"
 
-# all categories (category: humanoid, quadruped, arm or hand; example use: inspection)
+# all categories (category: humanoid, quadruped, arm, hand, mobile, exoskeleton or service; example use: inspection)
 curl "https://merarobotics.com/api/robots?category=quadruped&use=inspection"
 curl "https://merarobotics.com/api/robots/boston-dynamics-spot"
 ```
@@ -90,6 +95,10 @@ print(df[df.status == "shipping"][["name", "manufacturer", "height_cm", "weight_
 const { meta, models } = await (await fetch("https://merarobotics.com/data/humanoids.json")).json();
 console.log(meta.license, models.length);
 ```
+
+## Suggest a correction
+
+[Open the data correction form](https://github.com/ma1orek/humanoid-robots-database/issues/new?template=data-correction.yml). Give the model ID, the proposed value and unit, and a link to the manufacturer specification or original research. The form on each MERA model page also carries its record link. A submitted correction is reviewed before an entry is changed.
 
 ## How to cite
 
