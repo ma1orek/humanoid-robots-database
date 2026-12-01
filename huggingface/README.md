@@ -1,6 +1,6 @@
 ---
 license: cc-by-4.0
-pretty_name: Humanoid Robots Database
+pretty_name: MERA Open Robot Database
 language:
   - en
 tags:
@@ -13,14 +13,21 @@ size_categories:
   - n<1K
 configs:
   - config_name: default
+    default: true
     data_files:
       - split: train
         path: data/humanoids.csv
+  - config_name: all_robots
+    data_files:
+      - split: train
+        path: data/robots.csv
 ---
 
-# Humanoid Robots Database
+# MERA Open Robot Database
 
-An open dataset of humanoid robot models from manufacturers worldwide, maintained by [MERA Robotics](https://merarobotics.com) (Warsaw, Poland).
+Manufacturer-sourced records covering humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and hospitality service robots. The publisher is MERA Robotics in Warsaw, Poland.
+
+The default configuration contains humanoid robots. The `all_robots` configuration uses `data/robots.csv` for every category. Separate columns distinguish total service-robot payload from the load per tray and body width from minimum passage. Exoskeleton records describe the supported movement, power source and mass by size where published.
 
 Each row is one model: manufacturer, country, height, mass, payload, degrees of freedom, speed, runtime, launch year, status, the source of the specification, the date the entry was last reviewed and the address of the model page on merarobotics.com in each of up to 54 languages (`url_<language code>` columns).
 
@@ -54,4 +61,4 @@ print(ds[0]["name"], ds[0]["height_cm"])
 
 ## Citation
 
-MERA Robotics (2026). Humanoid Robots Database. https://merarobotics.com/en/data/ (CC BY 4.0)
+MERA Robotics, merarobotics.com. MERA Open Robot Database. CC BY 4.0. Select the published Git revision used in your work from the [dataset history](https://merarobotics.com/en/data/#history).

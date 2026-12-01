@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below and credit MERA Robotics, merarobotics.com (CC BY 4.0)."
 type: dataset
 title: "MERA Open Robot Database"
-abstract: "Open dataset of robot models from manufacturers worldwide: humanoid robots, quadruped robots (robot dogs), robot arms and collaborative robots (cobots), and dexterous robot hands. Category, manufacturer, country, status, launch year, published specifications, source of the specification, date of the last review, Wikidata item where checked and links to the model pages in up to 54 languages. No prices. A description of the market, not MERA stock."
+abstract: "Open dataset of robot models from manufacturers worldwide: humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and hospitality service robots. Category, manufacturer, country, status, launch year, published specifications, source of the specification, date of the last review, Wikidata item where checked and links to the model pages in up to 54 languages. No prices. A description of the market, not MERA stock."
 authors:
   - name: "MERA Robotics"
     website: "https://merarobotics.com"
@@ -17,5 +17,8 @@ keywords:
   - robot arms
   - cobots
   - robot hands
+  - autonomous mobile robots
+  - industrial exoskeletons
+  - hospitality robots
   - robot specifications
   - open data

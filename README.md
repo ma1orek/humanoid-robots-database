@@ -14,7 +14,7 @@ Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, aut
 
 Each released comparison refers to a specific Git revision. Read the [change history](https://merarobotics.com/en/data/#history) or subscribe to the [Atom feed](https://merarobotics.com/data/history/atom.xml). The dates in the feed refer to database edits.
 
-For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv) or [hands](https://merarobotics.com/data/categories/hand/robots.csv) export.
+For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv) [hands](https://merarobotics.com/data/categories/hand/robots.csv), [autonomous mobile robots](https://merarobotics.com/data/categories/mobile/robots.csv), [industrial exoskeletons](https://merarobotics.com/data/categories/exoskeleton/robots.csv) or [service robots](https://merarobotics.com/data/categories/service/robots.csv) export.
 
 Use the source link and review date on each record to check the original measurement. A missing value is null in JSON and an empty cell in CSV. The country field identifies the manufacturer. For distribution or rental availability, consult the provider separately.
 
@@ -34,7 +34,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 | [`huggingface/README.md`](huggingface/README.md) | Dataset card for Hugging Face |
 | [`kaggle/dataset-metadata.json`](kaggle/dataset-metadata.json) | Metadata for Kaggle |
 
-A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The hand, arm and quadruped files contain the corresponding rows from `robots.csv`, preserving all columns and sources. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
+A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The six category CSV files contain the corresponding rows from `robots.csv`, preserving all columns and sources. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
 
 - JSON: <https://merarobotics.com/data/humanoids.json>
 - CSV: <https://merarobotics.com/data/humanoids.csv>
