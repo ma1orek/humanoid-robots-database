@@ -1,6 +1,7 @@
 """Verify the downloaded JSON/CSV files and split robots.csv by category."""
 
 import argparse
+from collections import Counter
 import csv
 import json
 import re
@@ -13,6 +14,7 @@ CATEGORY_FILES = {
     "mobile": "autonomous-mobile-robots.csv",
     "exoskeleton": "industrial-exoskeletons.csv",
     "service": "service-robots.csv",
+    "cleaning": "professional-cleaning-robots.csv",
     "hand": "robot-hands.csv",
     "arm": "robot-arms-and-cobots.csv",
     "quadruped": "quadruped-robots.csv",
@@ -91,9 +93,16 @@ def export(source, output, public_snapshot=False):
     _, _, humanoids, _ = read_pair(source, "humanoids")
     if not humanoids or set(humanoids) != {i for i in models if models[i] == "humanoid"}:
         raise ValueError("Humanoid ids differ between humanoids.json and robots.json")
-    subsets = {category: [row for row in rows if row["category"] == category] for category in CATEGORY_FILES}
-    for category, subset in subsets.items():
-        if not subset:
+    counts = Counter(models.values())
+    declared = {name: data["model_count"] for name, data in combined["meta"]["categories"].items()}
+    if dict(counts) != declared:
+        raise ValueError("Category counts in robots.json disagree with the model rows")
+    unknown = counts.keys() - CATEGORY_FILES.keys() - {"humanoid"}
+    if unknown:
+        raise ValueError(f"No public CSV filename for categories: {sorted(unknown)}")
+    for category, name in CATEGORY_FILES.items():
+        # A seven-category input is valid only before this directory has published cleaning records.
+        if category not in counts and (category != "cleaning" or (output / name).exists()):
             raise ValueError(f"Missing category {category!r} in the combined dataset")
 
     output.mkdir(parents=True, exist_ok=True)
@@ -107,8 +116,9 @@ def export(source, output, public_snapshot=False):
             for name in ("humanoids.json", "humanoids.csv"):
                 copyfile(source / name, staged / name)
         for category, name in CATEGORY_FILES.items():
-            write_csv(staged / name, fields, subsets[category])
-            print(f"{name}: {len(subsets[category])} models")
+            if category in counts:
+                write_csv(staged / name, fields, (row for row in rows if row["category"] == category))
+                print(f"{name}: {counts[category]} models")
         for path in staged.iterdir():
             path.replace(output / path.name)
 
