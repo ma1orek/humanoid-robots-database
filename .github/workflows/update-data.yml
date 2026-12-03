@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test the public release format
+        run: python3 -m unittest discover -s scripts -p 'test_public_snapshot.py'
+
       - name: Download the dataset
         run: |
           mkdir -p tmp
@@ -25,18 +28,10 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 120 -o tmp/robots.csv https://merarobotics.com/data/robots.csv
 
       - name: Validate the public datasets and export category files
-        run: python3 scripts/export_category_csv.py tmp
+        run: python3 scripts/export_category_csv.py tmp --output data --public-snapshot
 
-      - name: Replace the data and commit if it changed
+      - name: Commit the validated data if it changed
         run: |
-          mkdir -p data
-          cp tmp/humanoids.json data/humanoids.json
-          cp tmp/humanoids.csv data/humanoids.csv
-          cp tmp/robots.json data/robots.json
-          cp tmp/robots.csv data/robots.csv
-          cp tmp/robot-hands.csv tmp/robot-arms-and-cobots.csv tmp/quadruped-robots.csv data/
-          cp tmp/autonomous-mobile-robots.csv tmp/industrial-exoskeletons.csv tmp/service-robots.csv data/
-          rm -rf tmp
           git add -- data/humanoids.json data/humanoids.csv data/robots.json data/robots.csv \
             data/robot-hands.csv data/robot-arms-and-cobots.csv data/quadruped-robots.csv \
             data/autonomous-mobile-robots.csv data/industrial-exoskeletons.csv data/service-robots.csv

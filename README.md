@@ -34,7 +34,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 | [`huggingface/README.md`](huggingface/README.md) | Dataset card for Hugging Face |
 | [`kaggle/dataset-metadata.json`](kaggle/dataset-metadata.json) | Metadata for Kaggle |
 
-A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The six category CSV files contain the corresponding rows from `robots.csv`, preserving all columns and sources. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
+A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The six category CSV files contain the corresponding rows from `robots.csv`, preserving all columns and sources. The combined GitHub download omits the catalogue’s manufacturer-photo URL column. Use the model page in each row to view the manufacturer’s image credits. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
 
 - JSON: <https://merarobotics.com/data/humanoids.json>
 - CSV: <https://merarobotics.com/data/humanoids.csv>

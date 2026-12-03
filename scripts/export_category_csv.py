@@ -5,6 +5,7 @@ import csv
 import json
 import re
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 
@@ -38,7 +39,7 @@ def model_index(rows, source, humanoids=False):
     return models
 
 
-def read_pair(directory, dataset):
+def read_pair(directory, dataset, omit_photo=False):
     json_file = directory / f"{dataset}.json"
     csv_file = directory / f"{dataset}.csv"
     with json_file.open(encoding="utf-8-sig") as stream:
@@ -48,16 +49,26 @@ def read_pair(directory, dataset):
         raise ValueError(f"{json_file}: unexpected license or attribution")
     if len(models) <= 300 or len(models) != meta.get("model_count"):
         raise ValueError(f"{json_file}: unexpected model count")
+    if omit_photo:
+        # The catalogue has a separate photo licence. Its asset URLs are not part of this release.
+        meta["fields"].pop("image", None)
+        for model in models:
+            model.pop("image", None)
+    verify_columns(meta.get("fields", {}).keys(), json_file)
     verify_columns({field for model in models for field in model}, json_file)
     with csv_file.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         fields = reader.fieldnames or []
         if len(set(fields)) != len(fields) or "id" not in fields:
             raise ValueError(f"{csv_file}: invalid CSV header")
-        verify_columns(fields, csv_file)
         rows = list(reader)
     if any(None in row or None in row.values() for row in rows):
         raise ValueError(f"{csv_file}: a row has a different number of cells than the header")
+    if omit_photo and "image" in fields:
+        fields = [name for name in fields if name != "image"]
+        for row in rows:
+            del row["image"]
+    verify_columns(fields, csv_file)
 
     humanoids = dataset == "humanoids"
     expected = model_index(models, json_file, humanoids)
@@ -65,12 +76,19 @@ def read_pair(directory, dataset):
     if expected != actual:
         model_id = next(i for i in expected.keys() | actual.keys() if expected.get(i) != actual.get(i))
         raise ValueError(f"{dataset}: JSON and CSV disagree on model {model_id!r}")
-    return fields, rows, expected
+    return fields, rows, expected, document
 
 
-def export(source, output):
-    fields, rows, models = read_pair(source, "robots")
-    _, _, humanoids = read_pair(source, "humanoids")
+def write_csv(path, fields, rows):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def export(source, output, public_snapshot=False):
+    fields, rows, models, combined = read_pair(source, "robots", omit_photo=public_snapshot)
+    _, _, humanoids, _ = read_pair(source, "humanoids")
     if not humanoids or set(humanoids) != {i for i in models if models[i] == "humanoid"}:
         raise ValueError("Humanoid ids differ between humanoids.json and robots.json")
     subsets = {category: [row for row in rows if row["category"] == category] for category in CATEGORY_FILES}
@@ -80,15 +98,19 @@ def export(source, output):
 
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
+        staged = Path(temp)
+        if public_snapshot:
+            with (staged / "robots.json").open("w", encoding="utf-8", newline="\n") as stream:
+                json.dump(combined, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            write_csv(staged / "robots.csv", fields, rows)
+            for name in ("humanoids.json", "humanoids.csv"):
+                copyfile(source / name, staged / name)
         for category, name in CATEGORY_FILES.items():
-            path = Path(temp) / name
-            with path.open("w", encoding="utf-8", newline="") as stream:
-                writer = csv.DictWriter(stream, fieldnames=fields)
-                writer.writeheader()
-                writer.writerows(subsets[category])
-        for category, name in CATEGORY_FILES.items():
-            (Path(temp) / name).replace(output / name)
+            write_csv(staged / name, fields, subsets[category])
             print(f"{name}: {len(subsets[category])} models")
+        for path in staged.iterdir():
+            path.replace(output / path.name)
 
 
 if __name__ == "__main__":
@@ -97,5 +119,7 @@ if __name__ == "__main__":
                         default=Path(__file__).resolve().parents[1] / "data",
                         help="Directory containing robots.{json,csv} and humanoids.{json,csv}")
     parser.add_argument("--output", type=Path, help="Destination directory (defaults to source)")
+    parser.add_argument("--public-snapshot", action="store_true",
+                        help="Also write the four public files, omitting the online catalogue's image column")
     args = parser.parse_args()
-    export(args.source, args.output or args.source)
+    export(args.source, args.output or args.source, args.public_snapshot)
