@@ -84,6 +84,8 @@ The API is described in [OpenAPI 3.1](https://merarobotics.com/.well-known/opena
 
 ## Use the data
 
+Try the [arm comparison notebook](examples/compare-robot-arms.ipynb) in Jupyter or [open it in Google Colab](https://colab.research.google.com/github/ma1orek/humanoid-robots-database/blob/main/examples/compare-robot-arms.ipynb). Set the part mass, tool mass and required reach. The example returns the matching model IDs, flags missing measurements and exports a CSV with the specification source, review date and dataset revision for each match.
+
 ```python
 import pandas as pd
 

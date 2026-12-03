@@ -35,9 +35,9 @@ Each row is one model: manufacturer, country, height, mass, payload, degrees of 
 
 - **Curated by:** MERA Robotics
 - **Language of labels:** English (model pages exist in up to 54 languages)
-- **License:** CC BY 4.0. Credit "MERA Robotics, merarobotics.com" and link to https://merarobotics.com/blog/humanoids
-- **Source of truth:** https://merarobotics.com/data/humanoids.json (JSON) and https://merarobotics.com/data/humanoids.csv (CSV); GitHub copy: https://github.com/ma1orek/humanoid-robots-database
-- **Free API:** https://merarobotics.com/api/humanoids (no key, CORS open), described in OpenAPI 3.1 at https://merarobotics.com/.well-known/openapi.json
+- **License:** CC BY 4.0. Credit "MERA Robotics, merarobotics.com" and link to the [data and methodology page](https://merarobotics.com/en/data/).
+- **Download:** [CSV for all categories](https://github.com/ma1orek/humanoid-robots-database/blob/main/data/robots.csv), [combined JSON](https://github.com/ma1orek/humanoid-robots-database/blob/main/data/robots.json) or [humanoid-only CSV](https://github.com/ma1orek/humanoid-robots-database/blob/main/data/humanoids.csv).
+- **Free API:** [All robots](https://merarobotics.com/api/robots) and [humanoids](https://merarobotics.com/api/humanoids). Both accept requests without a key. See the [OpenAPI description](https://merarobotics.com/.well-known/openapi.json).
 
 ## Columns
 
@@ -55,9 +55,13 @@ Each row is one model: manufacturer, country, height, mass, payload, degrees of 
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("csv", data_files="https://merarobotics.com/data/humanoids.csv")["train"]
-print(ds[0]["name"], ds[0]["height_cm"])
+revision = "00742e65a788dde6ef4fb62e0b2826db6ef2769c"
+files = f"https://raw.githubusercontent.com/ma1orek/humanoid-robots-database/{revision}/data"
+ds = load_dataset("csv", data_files=f"{files}/robot-arms-and-cobots.csv")["train"]
+print(ds[0]["name"], ds[0]["payload_kg"], ds[0]["reach_mm"])
 ```
+
+To compare arms for a specific task and export a shortlist with sources, [run the notebook in Colab](https://colab.research.google.com/github/ma1orek/humanoid-robots-database/blob/main/examples/compare-robot-arms.ipynb) or [view its code on GitHub](https://github.com/ma1orek/humanoid-robots-database/blob/main/examples/compare-robot-arms.ipynb).
 
 ## Citation
 
