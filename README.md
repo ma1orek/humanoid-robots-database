@@ -91,10 +91,24 @@ df = pd.read_csv("https://raw.githubusercontent.com/ma1orek/humanoid-robots-data
 print(df[df.status == "shipping"][["name", "manufacturer", "height_cm", "weight_kg", "dof"]].head())
 ```
 
+### Check a model before comparing it
+
+Searching for “G1” also returns the G1-D and G1 Plus. This JavaScript example lists their IDs alongside the catalogue page, the original specification and MERA’s review date.
+
 ```js
-const { meta, models } = await (await fetch("https://merarobotics.com/data/humanoids.json")).json();
-console.log(meta.license, models.length);
+const url = new URL("https://merarobotics.com/api/humanoids");
+url.search = new URLSearchParams({
+  manufacturer: "Unitree", q: "G1", lang: "en", fields: "id,height_cm,url,source,verified"
+});
+const response = await fetch(url);
+if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+const { models } = await response.json();
+for (const model of models) {
+  console.log(model.id, model.height_cm, model.url, model.source, model.verified);
+}
 ```
+
+For `unitree-g1`, open the catalogue page in `url` to ask about that model or [compare the G1 and H2 side by side](https://merarobotics.com/blog/humanoids/compare/unitree-g1--unitree-h2). Follow `source` to check which configuration the manufacturer measured.
 
 ## Suggest a correction
 
@@ -103,6 +117,8 @@ console.log(meta.license, models.length);
 ## How to cite
 
 > MERA Robotics (2026). MERA Open Robot Database. https://merarobotics.com/en/data/ (CC BY 4.0)
+
+For a reproducible result, cite the revision of the file you actually used. For example, the [humanoid JSON at revision `6d28efe`](https://github.com/ma1orek/humanoid-robots-database/blob/6d28efe32f1cdcc504fcaf49869b9b6da9af38e1/data/humanoids.json) records `height_cm` as 132 for `unitree-g1` and 182 for `unitree-h2`. Credit MERA Robotics, merarobotics.com, CC BY 4.0, and include that file link and the two model IDs alongside those values. The live API can change after a snapshot.
 
 ```bibtex
 @misc{mera_humanoid_robots_database,
