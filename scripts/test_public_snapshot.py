@@ -15,7 +15,7 @@ class PublicSnapshotTest(unittest.TestCase):
             source.mkdir()
             humanoids = [{"id": f"h{i}"} for i in range(301)]
             rows = [{"id": row["id"], "category": "humanoid"} for row in humanoids]
-            rows.extend({"id": key, "category": key} for key in CATEGORY_FILES if key != "cleaning")
+            rows.extend({"id": key, "category": key} for key in CATEGORY_FILES if key not in {"cleaning", "gripper", "education"})
             # New source categories stay in the combined files before gaining a named subset.
             rows.append({"id": "test-new-category-model", "category": "new-category"})
             rows[0]["image"] = "https://example.org/photo.jpg"
@@ -79,3 +79,42 @@ class PublicSnapshotTest(unittest.TestCase):
             (source / "robots.json").write_text(json.dumps(raw), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "price_usd"):
                 export(source, out, public_snapshot=True)
+
+    def test_gripper_and_education_subsets_copy_every_csv_field(self):
+        with TemporaryDirectory() as temp:
+            source, out = Path(temp) / "download", Path(temp) / "release"
+            source.mkdir()
+            common = {"license": "CC BY 4.0", "attribution": "MERA Robotics, merarobotics.com"}
+            humanoids = [{"id": f"h{i}"} for i in range(301)]
+            fields = ["id", "category", "stroke_mm", "interface", "programming", "source", "image"]
+
+            def put(name, records, header, meta):
+                document = {"meta": {**common, **meta, "fields": dict.fromkeys(header, "description"), "model_count": len(records)}, "models": records}
+                (source / f"{name}.json").write_text(json.dumps(document), encoding="utf-8")
+                with (source / f"{name}.csv").open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=header)
+                    writer.writeheader()
+                    writer.writerows(records)
+
+            def combined(records):
+                counts = Counter(row["category"] for row in records)
+                put("robots", records, fields, {"categories": {k: {"model_count": n} for k, n in counts.items()}})
+
+            put("humanoids", humanoids, ["id"], {})
+            rows = [{**row, "category": "humanoid"} for row in humanoids]
+            rows += [{"id": c, "category": c} for c in CATEGORY_FILES if c not in {"gripper", "education"}]
+            rows += [{"id": "sample-gripper", "category": "gripper", "stroke_mm": 24.9, "interface": "open, close", "source": "https://example.org/gripper"},
+                     {"id": "sample-classroom", "category": "education", "programming": "Python, blocks", "source": "https://example.org/kit", "image": "https://example.org/kit.jpg"}]
+            combined(rows)
+            export(source, out, public_snapshot=True)
+            for category, name in {"gripper": "robot-grippers.csv", "education": "educational-robots.csv"}.items():
+                with (out / name).open(newline="", encoding="utf-8") as stream:
+                    subset = csv.DictReader(stream)
+                    self.assertEqual(subset.fieldnames, [k for k in fields if k != "image"])
+                    expected = [{k: str(r.get(k, "")) for k in subset.fieldnames} for r in rows if r["category"] == category]
+                    self.assertEqual(list(subset), expected)
+                before = (out / "robots.json").read_bytes()
+                combined([r for r in rows if r["category"] != category])
+                with self.assertRaisesRegex(ValueError, f"Missing category '{category}'"):
+                    export(source, out, public_snapshot=True)
+                self.assertEqual((out / "robots.json").read_bytes(), before)

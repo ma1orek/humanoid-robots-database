@@ -1,6 +1,6 @@
 # MERA Open Robot Database
 
-Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons, service robots and professional cleaning robots from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
+Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons, service robots, professional cleaning robots, robot grippers and educational robots from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
 
 | What are you comparing? | Catalogue | CSV on GitHub | API example |
 | --- | --- | --- | --- |
@@ -12,10 +12,12 @@ Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, aut
 | Movement assisted, power source and mass by size | [Industrial exoskeletons](https://merarobotics.com/blog/exoskeletons) | [Exoskeleton CSV](data/industrial-exoskeletons.csv) | [Manufacturer data](https://merarobotics.com/api/robots?category=exoskeleton&fields=name,supported_motion,power_type,weight_kg,weight_by_size_kg,source) |
 | Tray load, total payload and minimum passage width | [Service robots](https://merarobotics.com/blog/service-robots) | [Service robots CSV](data/service-robots.csv) | [Service robot specifications](https://merarobotics.com/api/robots?category=service&fields=name,payload_kg,tray_payload_kg,min_passage_cm,source) |
 | Cleaning path width, tank capacity and theoretical area per hour | [Professional cleaning robots](https://merarobotics.com/blog/cleaning-robots) | [Cleaning robots CSV](data/professional-cleaning-robots.csv) | [Cleaning specifications and sources](https://merarobotics.com/api/robots?category=cleaning&fields=name,clean_width_cm,clean_tank_l,waste_tank_l,area_per_hour_m2,source,verified) |
+| Total jaw stroke, grip force and control interface | [Robot grippers](https://merarobotics.com/blog/robot-grippers) | [Grippers CSV](data/robot-grippers.csv) | [Compare gripper specifications](https://merarobotics.com/api/robots?category=gripper&fields=id,stroke_mm,grip_force_n,supply_voltage_v,interface,compatible_arms,source,verified) |
+| Teaching level, programming environment and sensors | [Educational robots](https://merarobotics.com/blog/educational-robots) | [Educational robots CSV](data/educational-robots.csv) | [Compare teaching platforms](https://merarobotics.com/api/robots?category=education&fields=id,age_group,programming,sensors,connectivity,source,verified) |
 
 Each released comparison refers to a specific Git revision. Read the [change history](https://merarobotics.com/en/data/#history) or subscribe to the [Atom feed](https://merarobotics.com/data/history/atom.xml). The dates in the feed refer to database edits.
 
-For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv), [hands](https://merarobotics.com/data/categories/hand/robots.csv), [autonomous mobile robots](https://merarobotics.com/data/categories/mobile/robots.csv), [industrial exoskeletons](https://merarobotics.com/data/categories/exoskeleton/robots.csv), [service robots](https://merarobotics.com/data/categories/service/robots.csv) or [professional cleaning robots](https://merarobotics.com/data/categories/cleaning/robots.csv) export.
+For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv), [hands](https://merarobotics.com/data/categories/hand/robots.csv), [autonomous mobile robots](https://merarobotics.com/data/categories/mobile/robots.csv), [industrial exoskeletons](https://merarobotics.com/data/categories/exoskeleton/robots.csv), [service robots](https://merarobotics.com/data/categories/service/robots.csv), [professional cleaning robots](https://merarobotics.com/data/categories/cleaning/robots.csv), [robot grippers](https://merarobotics.com/data/categories/gripper/robots.csv) or [educational robots](https://merarobotics.com/data/categories/education/robots.csv) export.
 
 Use the source link and review date on each record to check the original measurement. A missing value is null in JSON and an empty cell in CSV. The country field identifies the manufacturer. For distribution or rental availability, consult the provider separately.
 
@@ -56,6 +58,9 @@ A [daily GitHub Action](.github/workflows/update-data.yml) downloads the product
 | `height_cm`, `weight_kg`, `payload_kg` | Height, mass and payload as stated by the manufacturer |
 | `drive`, `actuators`, `fingers` | Hand drive mechanism, number of active joints, and finger count |
 | `cobot`, `reach_mm`, `repeatability_mm` | Collaborative-arm flag, maximum reach and pose repeatability in millimetres |
+| `stroke_mm`, `grip_force_n`, `supply_voltage_v` | Gripper total stroke in millimetres, maximum grip force in newtons and supply voltage in volts where specified |
+| `interface`, `compatible_arms` | Gripper control interface and robot arm brands the manufacturer names as compatible |
+| `age_group`, `programming`, `sensors`, `connectivity` | Manufacturer’s intended teaching level or age group, programming environments, sensors and connection options |
 | `dof` | Degrees of freedom as stated by the manufacturer (configurations differ) |
 | `speed_ms`, `runtime_h` | Speed in metres per second and battery runtime in hours |
 | `manufacturer_url` | Manufacturer page of the model |

@@ -15,11 +15,15 @@ CATEGORY_FILES = {
     "exoskeleton": "industrial-exoskeletons.csv",
     "service": "service-robots.csv",
     "cleaning": "professional-cleaning-robots.csv",
+    "gripper": "robot-grippers.csv",
+    "education": "educational-robots.csv",
     "hand": "robot-hands.csv",
     "arm": "robot-arms-and-cobots.csv",
     "quadruped": "quadruped-robots.csv",
 }
 
+# A historical snapshot can predate these subsets. Once published, none may disappear.
+ADDED_CATEGORIES = {"cleaning", "gripper", "education"}
 
 EXCLUDED_COLUMNS = re.compile(r"price|image|youtube|usd", re.IGNORECASE)
 
@@ -98,8 +102,7 @@ def export(source, output, public_snapshot=False):
     if dict(counts) != declared:
         raise ValueError("Category counts in robots.json disagree with the model rows")
     for category, name in CATEGORY_FILES.items():
-        # A seven-category input is valid only before this directory has published cleaning records.
-        if category not in counts and (category != "cleaning" or (output / name).exists()):
+        if category not in counts and (category not in ADDED_CATEGORIES or (output / name).exists()):
             raise ValueError(f"Missing category {category!r} in the combined dataset")
 
     output.mkdir(parents=True, exist_ok=True)

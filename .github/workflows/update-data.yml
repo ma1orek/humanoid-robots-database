@@ -34,10 +34,8 @@ jobs:
         run: |
           git add -- data/humanoids.json data/humanoids.csv data/robots.json data/robots.csv \
             data/robot-hands.csv data/robot-arms-and-cobots.csv data/quadruped-robots.csv \
-            data/autonomous-mobile-robots.csv data/industrial-exoskeletons.csv data/service-robots.csv
-          if test -f data/professional-cleaning-robots.csv; then
-            git add -- data/professional-cleaning-robots.csv
-          fi
+            data/autonomous-mobile-robots.csv data/industrial-exoskeletons.csv data/service-robots.csv \
+            data/professional-cleaning-robots.csv data/robot-grippers.csv data/educational-robots.csv
           if ! git diff --cached --quiet -- data; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
