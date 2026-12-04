@@ -81,7 +81,7 @@ curl "https://merarobotics.com/api/humanoids?manufacturer=Unitree&lang=de"
 # one model with its page addresses in every language
 curl "https://merarobotics.com/api/humanoids/unitree-g1"
 
-# all categories (category: humanoid, quadruped, arm, hand, mobile, exoskeleton, service or cleaning; example use: inspection)
+# all categories (category: humanoid, quadruped, arm, hand, mobile, exoskeleton, service, cleaning, gripper or education)
 curl "https://merarobotics.com/api/robots?category=quadruped&use=inspection"
 curl "https://merarobotics.com/api/robots/boston-dynamics-spot"
 ```
@@ -118,6 +118,10 @@ for (const model of models) {
 
 For `unitree-g1`, open the catalogue page in `url` to ask about that model or [compare the G1 and H2 side by side](https://merarobotics.com/blog/humanoids/compare/unitree-g1--unitree-h2). Follow `source` to check which configuration the manufacturer measured.
 
+### Why is a measurement missing?
+
+Check which configuration the ID represents before using a measurement in a comparison. For example, [HMND 01 Alpha](https://merarobotics.com/blog/humanoids/humanoid-ai-hmnd-01) has one family ID, `humanoid-ai-hmnd-01`. Humanoid lists a mass of 300 kg for the [wheeled version](https://thehumanoid.ai/hmnd-01-alpha-wheeled/) and 90 kg for the [bipedal version](https://thehumanoid.ai/hmnd-01-alpha-bipedal/). The family record has an empty `weight_kg` in CSV and `null` in JSON. When screening by transport weight, keep that record for manual review and specify the variant when asking for dimensions or a quote.
+
 ## Which payload figure applies to my task?
 
 Start with the model ID and the configuration in `source`. A single `payload_kg` cannot express every load limit. A blank CSV cell or a JSON `null` leaves that part of the comparison open.
@@ -138,15 +142,15 @@ For a teaching lab, students can compare these published limits with a scored ma
 
 To cite the exact data behind a result, open the JSON or CSV you used on GitHub and [press **Y** to show the permanent URL](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files), then copy it from the address bar. Include the model IDs for a comparison. For example, the [humanoid JSON at revision `6d28efe`](https://github.com/ma1orek/humanoid-robots-database/blob/6d28efe32f1cdcc504fcaf49869b9b6da9af38e1/data/humanoids.json) records `height_cm` as 132 for `unitree-g1` and 182 for `unitree-h2`.
 
-The BibTeX entry below cites the combined JSON snapshot committed on **4 December 2026**, with **801 models in 10 categories**. [Download those exact JSON bytes](https://raw.githubusercontent.com/ma1orek/humanoid-robots-database/43054829928d7e5ad3ca6a2961b6afe0f62de9d5/data/robots.json). The SHA-256 digest is `f5ec0b6ecb0358ba31bcda5a0a6ebb3cbc83efaef54bd8ed90ac46f5d51f8fa4`. For another snapshot, use its commit, year and file permalink.
+The BibTeX entry below cites the combined JSON snapshot committed on **4 December 2026**, with **801 models in 10 categories**. [Download those exact JSON bytes](https://raw.githubusercontent.com/ma1orek/humanoid-robots-database/f6c96967201a5163db9c39af65ef4066354c17ee/data/robots.json). The SHA-256 digest is `352473a552bc0a538847d0f9c17b98f0fa78ddcc9125e254aaa2e399480845e6`. For another snapshot, use its commit, year and file permalink.
 
 ```bibtex
-@misc{mera_open_robot_database_4305482,
+@misc{mera_open_robot_database_f6c9696,
   author       = {{MERA Robotics}},
   title        = {MERA Open Robot Database},
   year         = {2026},
-  version      = {43054829928d7e5ad3ca6a2961b6afe0f62de9d5},
-  url          = {https://github.com/ma1orek/humanoid-robots-database/blob/43054829928d7e5ad3ca6a2961b6afe0f62de9d5/data/robots.json},
+  version      = {f6c96967201a5163db9c39af65ef4066354c17ee},
+  url          = {https://github.com/ma1orek/humanoid-robots-database/blob/f6c96967201a5163db9c39af65ef4066354c17ee/data/robots.json},
   note         = {CC BY 4.0. Source: MERA Robotics, merarobotics.com}
 }
 ```
