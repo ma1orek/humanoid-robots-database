@@ -97,9 +97,6 @@ def export(source, output, public_snapshot=False):
     declared = {name: data["model_count"] for name, data in combined["meta"]["categories"].items()}
     if dict(counts) != declared:
         raise ValueError("Category counts in robots.json disagree with the model rows")
-    unknown = counts.keys() - CATEGORY_FILES.keys() - {"humanoid"}
-    if unknown:
-        raise ValueError(f"No public CSV filename for categories: {sorted(unknown)}")
     for category, name in CATEGORY_FILES.items():
         # A seven-category input is valid only before this directory has published cleaning records.
         if category not in counts and (category != "cleaning" or (output / name).exists()):

@@ -16,6 +16,8 @@ class PublicSnapshotTest(unittest.TestCase):
             humanoids = [{"id": f"h{i}"} for i in range(301)]
             rows = [{"id": row["id"], "category": "humanoid"} for row in humanoids]
             rows.extend({"id": key, "category": key} for key in CATEGORY_FILES if key != "cleaning")
+            # New source categories stay in the combined files before gaining a named subset.
+            rows.append({"id": "test-new-category-model", "category": "new-category"})
             rows[0]["image"] = "https://example.org/photo.jpg"
             for name, models, fields in [
                 ("humanoids", humanoids, ["id"]),
