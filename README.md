@@ -126,15 +126,17 @@ For `unitree-g1`, open the catalogue page in `url` to ask about that model or [c
 
 > MERA Robotics (2026). MERA Open Robot Database. https://merarobotics.com/en/data/ (CC BY 4.0)
 
-For a reproducible result, cite the revision of the file you actually used. For example, the [humanoid JSON at revision `6d28efe`](https://github.com/ma1orek/humanoid-robots-database/blob/6d28efe32f1cdcc504fcaf49869b9b6da9af38e1/data/humanoids.json) records `height_cm` as 132 for `unitree-g1` and 182 for `unitree-h2`. Credit MERA Robotics, merarobotics.com, CC BY 4.0, and include that file link and the two model IDs alongside those values. The live API can change after a snapshot.
+To cite the exact data behind a result, open the JSON or CSV you used on GitHub and [press **Y** to show the permanent URL](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files), then copy it from the address bar. Include the model IDs for a comparison. For example, the [humanoid JSON at revision `6d28efe`](https://github.com/ma1orek/humanoid-robots-database/blob/6d28efe32f1cdcc504fcaf49869b9b6da9af38e1/data/humanoids.json) records `height_cm` as 132 for `unitree-g1` and 182 for `unitree-h2`.
+
+The BibTeX entry below cites the combined JSON snapshot committed on **4 December 2026**, with **801 models in 10 categories**. [Download those exact JSON bytes](https://raw.githubusercontent.com/ma1orek/humanoid-robots-database/43054829928d7e5ad3ca6a2961b6afe0f62de9d5/data/robots.json). The SHA-256 digest is `f5ec0b6ecb0358ba31bcda5a0a6ebb3cbc83efaef54bd8ed90ac46f5d51f8fa4`. For another snapshot, use its commit, year and file permalink.
 
 ```bibtex
-@misc{mera_humanoid_robots_database,
+@misc{mera_open_robot_database_4305482,
   author       = {{MERA Robotics}},
   title        = {MERA Open Robot Database},
   year         = {2026},
-  url          = {https://merarobotics.com/en/data/},
-  howpublished = {\url{https://github.com/ma1orek/humanoid-robots-database}},
+  version      = {43054829928d7e5ad3ca6a2961b6afe0f62de9d5},
+  url          = {https://github.com/ma1orek/humanoid-robots-database/blob/43054829928d7e5ad3ca6a2961b6afe0f62de9d5/data/robots.json},
   note         = {CC BY 4.0. Source: MERA Robotics, merarobotics.com}
 }
 ```
