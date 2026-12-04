@@ -21,13 +21,17 @@ configs:
     data_files:
       - split: train
         path: data/robots.csv
+  - config_name: professional_cleaning_robots
+    data_files:
+      - split: train
+        path: data/professional-cleaning-robots.csv
 ---
 
 # MERA Open Robot Database
 
-Manufacturer-sourced records covering humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and hospitality service robots. The publisher is MERA Robotics in Warsaw, Poland.
+Manufacturer-sourced records covering humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons, hospitality service robots and professional cleaning robots. The publisher is MERA Robotics in Warsaw, Poland.
 
-The default configuration contains humanoid robots. The `all_robots` configuration uses `data/robots.csv` for every category. Separate columns distinguish total service-robot payload from the load per tray and body width from minimum passage. Exoskeleton records describe the supported movement, power source and mass by size where published.
+The default configuration contains humanoid robots. The `all_robots` configuration uses `data/robots.csv` for every category. Separate columns distinguish total service-robot payload from the load per tray and body width from minimum passage. Exoskeleton records describe the supported movement, power source and mass by size where published. The `professional_cleaning_robots` configuration selects the cleaning models from the combined table. Cleaning path width is in centimetres, tank capacities are in litres and `area_per_hour_m2` is the manufacturer’s theoretical cleaning rate in m² per hour.
 
 Each row is one model: manufacturer, country, height, mass, payload, degrees of freedom, speed, runtime, launch year, status, the source of the specification, the date the entry was last reviewed and the address of the model page on merarobotics.com in each of up to 54 languages (`url_<language code>` columns).
 

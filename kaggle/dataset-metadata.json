@@ -1,8 +1,8 @@
 {
   "title": "MERA Open Robot Database",
   "id": "YOUR_KAGGLE_USERNAME/humanoid-robots-database",
-  "subtitle": "Source-linked model specifications across seven robotics categories",
-  "description": "Open robot model records curated by MERA Robotics in Warsaw, Poland. The combined files cover humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and hospitality service robots. Each record links to its source and review date where documented. Missing measurements are empty in CSV and null in JSON. The separate humanoid files retain their original format. Licence CC BY 4.0. Attribute MERA Robotics, merarobotics.com. The API is at https://merarobotics.com/api/robots and versioned snapshots are listed at https://merarobotics.com/en/data/#history.",
+  "subtitle": "Source-linked specifications for comparing robot models by category",
+  "description": "Open robot model records curated by MERA Robotics in Warsaw, Poland. The combined files cover humanoids, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons, hospitality service robots and professional cleaning robots. Each record links to its source and review date where documented. Missing measurements are empty in CSV and null in JSON. The separate humanoid files retain their original format. Licence CC BY 4.0. Attribute MERA Robotics, merarobotics.com. The API is at https://merarobotics.com/api/robots and versioned snapshots are listed at https://merarobotics.com/en/data/#history.",
   "licenses": [
     {
       "name": "CC-BY-4.0"
@@ -31,6 +31,10 @@
     {
       "path": "robots.json",
       "description": "Combined dataset with typed measurements, record sources, licence and field definitions."
+    },
+    {
+      "path": "professional-cleaning-robots.csv",
+      "description": "The cleaning subset of robots.csv, including path width (cm), tank capacities (L), theoretical cleaning rate (m²/h), source and review date where documented."
     }
   ]
 }

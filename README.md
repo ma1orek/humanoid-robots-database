@@ -1,6 +1,6 @@
 # MERA Open Robot Database
 
-Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons and service robots from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
+Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, autonomous mobile robots, industrial exoskeletons, service robots and professional cleaning robots from manufacturers worldwide. Download the [combined JSON](data/robots.json) or [CSV](data/robots.csv), or use the public API without a key. The humanoid-only files are also available at their original paths.
 
 | What are you comparing? | Catalogue | CSV on GitHub | API example |
 | --- | --- | --- | --- |
@@ -11,10 +11,11 @@ Compare humanoid robots, quadrupeds, robot arms and cobots, dexterous hands, aut
 | Mobile base payload, speed and footprint | [Autonomous mobile robots](https://merarobotics.com/blog/mobile-robots) | [AMR CSV](data/autonomous-mobile-robots.csv) | [Platform specifications](https://merarobotics.com/api/robots?category=mobile&fields=name,payload_kg,speed_ms,dimensions_source,source) |
 | Movement assisted, power source and mass by size | [Industrial exoskeletons](https://merarobotics.com/blog/exoskeletons) | [Exoskeleton CSV](data/industrial-exoskeletons.csv) | [Manufacturer data](https://merarobotics.com/api/robots?category=exoskeleton&fields=name,supported_motion,power_type,weight_kg,weight_by_size_kg,source) |
 | Tray load, total payload and minimum passage width | [Service robots](https://merarobotics.com/blog/service-robots) | [Service robots CSV](data/service-robots.csv) | [Service robot specifications](https://merarobotics.com/api/robots?category=service&fields=name,payload_kg,tray_payload_kg,min_passage_cm,source) |
+| Cleaning path width, tank capacity and theoretical area per hour | [Professional cleaning robots](https://merarobotics.com/blog/cleaning-robots) | [Cleaning robots CSV](data/professional-cleaning-robots.csv) | [Cleaning specifications and sources](https://merarobotics.com/api/robots?category=cleaning&fields=name,clean_width_cm,clean_tank_l,waste_tank_l,area_per_hour_m2,source,verified) |
 
 Each released comparison refers to a specific Git revision. Read the [change history](https://merarobotics.com/en/data/#history) or subscribe to the [Atom feed](https://merarobotics.com/data/history/atom.xml). The dates in the feed refer to database edits.
 
-For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv) [hands](https://merarobotics.com/data/categories/hand/robots.csv), [autonomous mobile robots](https://merarobotics.com/data/categories/mobile/robots.csv), [industrial exoskeletons](https://merarobotics.com/data/categories/exoskeleton/robots.csv) or [service robots](https://merarobotics.com/data/categories/service/robots.csv) export.
+For the latest publisher CSV in the combined table layout, download the [humanoids](https://merarobotics.com/data/categories/humanoid/robots.csv), [quadrupeds](https://merarobotics.com/data/categories/quadruped/robots.csv), [arms and cobots](https://merarobotics.com/data/categories/arm/robots.csv), [hands](https://merarobotics.com/data/categories/hand/robots.csv), [autonomous mobile robots](https://merarobotics.com/data/categories/mobile/robots.csv), [industrial exoskeletons](https://merarobotics.com/data/categories/exoskeleton/robots.csv), [service robots](https://merarobotics.com/data/categories/service/robots.csv) or [professional cleaning robots](https://merarobotics.com/data/categories/cleaning/robots.csv) export.
 
 Use the source link and review date on each record to check the original measurement. A missing value is null in JSON and an empty cell in CSV. The country field identifies the manufacturer. For distribution or rental availability, consult the provider separately.
 
@@ -34,7 +35,7 @@ This describes the market. It is not a MERA offer or stock. The dataset contains
 | [`huggingface/README.md`](huggingface/README.md) | Dataset card for Hugging Face |
 | [`kaggle/dataset-metadata.json`](kaggle/dataset-metadata.json) | Metadata for Kaggle |
 
-A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The six category CSV files contain the corresponding rows from `robots.csv`, preserving all columns and sources. The combined GitHub download omits the catalogue’s manufacturer-photo URL column. Use the model page in each row to view the manufacturer’s image credits. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
+A [daily GitHub Action](.github/workflows/update-data.yml) downloads the production JSON and CSV and checks the model IDs. The category CSV files exported from the combined dataset contain the corresponding rows from `robots.csv`, preserving all columns and sources. The combined GitHub download omits the catalogue’s manufacturer-photo URL column. Use the model page in each row to view the manufacturer’s image credits. To regenerate them in a checkout, run `python3 scripts/export_category_csv.py`. The live versions are:
 
 - JSON: <https://merarobotics.com/data/humanoids.json>
 - CSV: <https://merarobotics.com/data/humanoids.csv>
@@ -75,7 +76,7 @@ curl "https://merarobotics.com/api/humanoids?manufacturer=Unitree&lang=de"
 # one model with its page addresses in every language
 curl "https://merarobotics.com/api/humanoids/unitree-g1"
 
-# all categories (category: humanoid, quadruped, arm, hand, mobile, exoskeleton or service; example use: inspection)
+# all categories (category: humanoid, quadruped, arm, hand, mobile, exoskeleton, service or cleaning; example use: inspection)
 curl "https://merarobotics.com/api/robots?category=quadruped&use=inspection"
 curl "https://merarobotics.com/api/robots/boston-dynamics-spot"
 ```
