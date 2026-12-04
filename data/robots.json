@@ -80,7 +80,7 @@
         "model_count": 47
       }
     },
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "model_count": 702,
     "manufacturer_count": 330,
     "country_count": 29,
@@ -80673,7 +80673,7 @@
       ],
       "manufacturer_url": "https://gausium.com/products/scrubber50/",
       "source": "https://gausium.com/specs/scrubber50/",
-      "verified": "2026-12-03",
+      "verified": "2026-12-04",
       "wikidata": null,
       "tray_payload_kg": null,
       "min_passage_cm": null,
@@ -80700,8 +80700,8 @@
       "support_value": null,
       "support_unit": null,
       "support_note": null,
-      "description_pl": "Scrubber 50 to autonomiczny robot Gausium do średnich i dużych pomieszczeń, który według producenta łączy szorowanie, zamiatanie i czyszczenie mopem na sucho. Występuje z tarczą szorującą albo ze szczotkami walcowymi. Zbiornik czystej wody ma 30 l, brudnej 24 l, maksymalna prędkość czyszczenia to 1,2 m/s, a wymiary wynoszą 81 × 70 × 107 cm. Masa to 157 kg dla wersji z tarczą i 148 kg dla wersji ze szczotkami walcowymi.",
-      "description_en": "Scrubber 50 is a Gausium autonomous robot for medium and large spaces that, according to the manufacturer, combines scrubbing, sweeping and dust mopping. It comes with a disc brush or roller brushes. The clean water tank holds 30 L and the waste water tank 24 L, the maximum cleaning speed is 1.2 m/s and the dimensions are 81 × 70 × 107 cm. The weight is 157 kg for the disc version and 148 kg for the roller version.",
+      "description_pl": "Scrubber 50 to autonomiczny robot Gausium do średnich i dużych pomieszczeń, który według producenta łączy szorowanie, zamiatanie i czyszczenie mopem na sucho. Występuje z tarczą szorującą albo ze szczotkami walcowymi. Zbiornik czystej wody ma 30 l, brudnej 24 l, maksymalna prędkość czyszczenia to 1,2 m/s, a wymiary wynoszą 81 × 70 × 107 cm. Masa to 157 kg dla wersji z tarczą i 148 kg dla wersji ze szczotkami walcowymi. Gausium podaje teoretyczną wydajność szorowania 1987 m²/h dla tarczy i 1754 m²/h dla szczotek walcowych. W swoich próbach producent podaje dla obu wersji zakres od 500 do 1300 m²/h.",
+      "description_en": "Scrubber 50 is a Gausium autonomous robot for medium and large spaces that, according to the manufacturer, combines scrubbing, sweeping and dust mopping. It comes with a disc brush or roller brushes. The clean water tank holds 30 L and the waste water tank 24 L, the maximum cleaning speed is 1.2 m/s and the dimensions are 81 × 70 × 107 cm. The weight is 157 kg for the disc version and 148 kg for the roller version. Gausium lists theoretical scrubbing rates of 1,987 m²/h for the disc brush and 1,754 m²/h for the roller brush. Its practical range for both versions is 500 to 1,300 m²/h under the manufacturer’s test conditions.",
       "sources": {
         "type": {
           "url": "https://gausium.com/products/scrubber50/",
@@ -80736,7 +80736,7 @@
           "reviewed": "2026-12-03"
         }
       },
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "pages": {
         "pl": "https://merarobotics.com/blog/roboty-sprzatajace/gausium-scrubber-50",
         "en": "https://merarobotics.com/blog/cleaning-robots/gausium-scrubber-50"
@@ -84303,8 +84303,8 @@
         "education"
       ],
       "manufacturer_url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t380amr.robotic-floor-scrubber.m-t380amr.html",
-      "source": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t380amr.robotic-floor-scrubber.m-t380amr.html",
-      "verified": "2026-12-03",
+      "source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20riders/t380amr/t380amr-specifications-en-emea.pdf",
+      "verified": "2026-12-04",
       "wikidata": null,
       "tray_payload_kg": null,
       "min_passage_cm": null,
@@ -84325,14 +84325,14 @@
       "clean_width_cm": 50,
       "clean_tank_l": 75,
       "waste_tank_l": 75,
-      "area_per_hour_m2": 3106,
+      "area_per_hour_m2": null,
       "noise_db": 66,
       "body_part": null,
       "support_value": null,
       "support_unit": null,
       "support_note": null,
-      "description_pl": "T380AMR to kompaktowa, jezdna szorownica robotyczna Tennant do pracy w pomieszczeniach, projektowana do wąskich alejek i ciasnych przestrzeni. Działa na systemie BrainOS, ma pas szorowania 50 cm, zbiorniki roztworu i odzysku po 75 l oraz wydajność do 3106 m²/h. Waży 385 kg z bateriami i mierzy 157,5 × 63,5 × 139,7 cm. Producent podaje poziom hałasu od 66 dBA.",
-      "description_en": "T380AMR is a compact Tennant ride-on robotic floor scrubber for indoor use, designed for narrow aisles and tight spaces. It runs on BrainOS and has a 50 cm scrubbing path, 75 L solution and recovery tanks and an estimated productivity of up to 3,106 m²/h. It weighs 385 kg with batteries and measures 157.5 × 63.5 × 139.7 cm. The manufacturer lists a sound level as low as 66 dBA.",
+      "description_pl": "T380AMR to kompaktowa, jezdna szorownica robotyczna Tennant do pracy w pomieszczeniach, projektowana do wąskich alejek i ciasnych przestrzeni. Działa na systemie BrainOS, ma pas szorowania 50 cm, dwa zbiorniki po 75 l. Producent podaje maksymalnie 3106 m²/h w trybie ręcznym. Karta EMEA nie podaje wydajności w trybie autonomicznym. Waży 385 kg z bateriami i mierzy 157,5 × 63,5 × 139,7 cm. Producent podaje poziom hałasu od 66 dBA.",
+      "description_en": "T380AMR is a compact Tennant ride-on robotic floor scrubber for indoor use, designed for narrow aisles and tight spaces. It runs on BrainOS and has a 50 cm scrubbing path, 75 L solution and recovery tanks. Tennant rates manual scrubbing at a theoretical maximum of 3,106 m²/h. The EMEA specification gives no autonomous coverage rate. It weighs 385 kg with batteries and measures 157.5 × 63.5 × 139.7 cm. The manufacturer lists a sound level as low as 66 dBA.",
       "sources": {
         "type": {
           "url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t380amr.robotic-floor-scrubber.m-t380amr.html",
@@ -84347,10 +84347,6 @@
           "reviewed": "2026-12-03"
         },
         "waste_tank_l": {
-          "url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t380amr.robotic-floor-scrubber.m-t380amr.html",
-          "reviewed": "2026-12-03"
-        },
-        "area_per_hour_m2": {
           "url": "https://www.tennantco.com/en_eu/1/machines/scrubbers/product.t380amr.robotic-floor-scrubber.m-t380amr.html",
           "reviewed": "2026-12-03"
         },
@@ -84379,7 +84375,7 @@
           "reviewed": "2026-12-03"
         }
       },
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "pages": {
         "pl": "https://merarobotics.com/blog/roboty-sprzatajace/tennant-t380amr",
         "en": "https://merarobotics.com/blog/cleaning-robots/tennant-t380amr"
@@ -84423,8 +84419,8 @@
         "malls"
       ],
       "manufacturer_url": "https://www.tennantco.com/en_us/1/machines/scrubbers/product.t7amr.robotic-floor-scrubber.2000056.html",
-      "source": "https://www.tennantco.com/en_us/1/machines/scrubbers/product.t7amr.robotic-floor-scrubber.2000056.html",
-      "verified": "2026-12-03",
+      "source": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20riders/t7amr/t7amr-brochure-en-gb.pdf",
+      "verified": "2026-12-04",
       "wikidata": null,
       "tray_payload_kg": null,
       "min_passage_cm": null,
@@ -84445,14 +84441,14 @@
       "clean_width_cm": 65,
       "clean_tank_l": 110,
       "waste_tank_l": 110,
-      "area_per_hour_m2": 4250,
+      "area_per_hour_m2": 2660,
       "noise_db": 70,
       "body_part": null,
       "support_value": null,
       "support_unit": null,
       "support_note": null,
-      "description_pl": "T7AMR to autonomiczna szorownica jezdna Tennant do pracy w pomieszczeniach, oparta na systemie BrainOS. Ma pas szorowania 65 cm, zbiorniki roztworu i odzysku po 110 l oraz deklarowaną wydajność do 4250 m²/h. Waży 492 kg z bateriami i mierzy 165 × 85 × 145 cm, a poziom hałasu może spaść do 70 dBA. Trasy powstają metodą nauki i powtarzania albo wypełniania obszaru, a nawigację wspiera SelfPath AI.",
-      "description_en": "T7AMR is a Tennant autonomous ride-on floor scrubber for indoor use, built on the BrainOS platform. It has a 65 cm scrubbing path, 110 L solution and recovery tanks and an estimated productivity of up to 4,250 m²/h. It weighs 492 kg with batteries, measures 165 × 85 × 145 cm and its sound level can be as low as 70 dBA. Routes are created with teach and repeat or area fill, and navigation is supported by SelfPath AI.",
+      "description_pl": "T7AMR to autonomiczna szorownica jezdna Tennant do pracy w pomieszczeniach, oparta na systemie BrainOS. Ma pas szorowania 65 cm, dwa zbiorniki po 110 l. W broszurze Tennant podaje maksymalnie 2660 m²/h w trybie autonomicznym i 4250 m²/h w trybie ręcznym. Waży 492 kg z bateriami i mierzy 165 × 85 × 145 cm, a poziom hałasu może spaść do 70 dBA. Trasy powstają metodą nauki i powtarzania albo wypełniania obszaru, a nawigację wspiera SelfPath AI.",
+      "description_en": "T7AMR is a Tennant autonomous ride-on floor scrubber for indoor use, built on the BrainOS platform. It has a 65 cm scrubbing path, 110 L solution and recovery tanks. Tennant gives theoretical maximum rates of 2,660 m²/h in autonomous mode and 4,250 m²/h with a driver. It weighs 492 kg with batteries, measures 165 × 85 × 145 cm and its sound level can be as low as 70 dBA. Routes are created with teach and repeat or area fill, and navigation is supported by SelfPath AI.",
       "sources": {
         "type": {
           "url": "https://www.tennantco.com/en_us/1/machines/scrubbers/product.t7amr.robotic-floor-scrubber.2000056.html",
@@ -84471,8 +84467,8 @@
           "reviewed": "2026-12-03"
         },
         "area_per_hour_m2": {
-          "url": "https://www.tennantco.com/en_us/1/machines/scrubbers/product.t7amr.robotic-floor-scrubber.2000056.html",
-          "reviewed": "2026-12-03"
+          "url": "https://www.tennantco.com/content/dam/tennant/tennantco/products/machines/scrubber%20riders/t7amr/t7amr-brochure-en-gb.pdf",
+          "reviewed": "2026-12-04"
         },
         "navigation": {
           "url": "https://www.tennantco.com/en_us/1/machines/scrubbers/product.t7amr.robotic-floor-scrubber.2000056.html",
@@ -84499,7 +84495,7 @@
           "reviewed": "2026-12-03"
         }
       },
-      "reviewed": "2026-12-03",
+      "reviewed": "2026-12-04",
       "pages": {
         "pl": "https://merarobotics.com/blog/roboty-sprzatajace/tennant-t7amr",
         "en": "https://merarobotics.com/blog/cleaning-robots/tennant-t7amr"
