@@ -118,6 +118,16 @@ for (const model of models) {
 
 For `unitree-g1`, open the catalogue page in `url` to ask about that model or [compare the G1 and H2 side by side](https://merarobotics.com/blog/humanoids/compare/unitree-g1--unitree-h2). Follow `source` to check which configuration the manufacturer measured.
 
+## Which payload figure applies to my task?
+
+Start with the model ID and the configuration in `source`. A single `payload_kg` cannot express every load limit. A blank CSV cell or a JSON `null` leaves that part of the comparison open.
+
+- **Restaurant delivery.** For `pudu-bellabot-pro`, the 40 kg total limit and 10 kg limit per tray apply together. A 32 kg load with 11 kg on one tray exceeds the tray limit. Check both `payload_kg` and `tray_payload_kg`, then measure the narrowest clear passage. [Reproduce the 80 cm, 32 kg, 11 kg example](https://merarobotics.com/en/tools/restaurant-delivery-robot/#fit=80,32,11) · [PUDU specifications](https://www.pudurobotics.com/en/products/bellabotpro)
+- **Robot grippers.** For `onrobot-rg2`, OnRobot gives a 2 kg limit for a force-fit grip and 5 kg for a form-fit grip. The single payload field is empty. Check the part geometry, fingertips and grip method before choosing either figure. [Compare RG2 and RG6](https://merarobotics.com/blog/robot-grippers/compare/onrobot-rg2--onrobot-rg6) · [OnRobot datasheet](https://onrobot.com/storage/datasheets/rg2/datasheet_rg2_v1.8_en.pdf)
+- **Robot arms.** A 1.2 kg part and 0.8 kg of tooling put 2 kg on the wrist. Use that total and the required reach for a shortlist. Check the manufacturer's load diagram, the centre of gravity and the intended motion for the actual installation. [Arm selector](https://merarobotics.com/en/tools/robot-arm-selector/)
+
+For a teaching lab, students can compare these published limits with a scored manipulation task. [SO-101 and G1 EDU lab planning guide](https://merarobotics.com/blog/which-humanoid-robot-for-university-research-lab-where-to-buy-europe)
+
 ## Suggest a correction
 
 [Open the data correction form](https://github.com/ma1orek/humanoid-robots-database/issues/new?template=data-correction.yml). Give the model ID, the proposed value and unit, and a link to the manufacturer specification or original research. The form on each MERA model page also carries its record link. A submitted correction is reviewed before an entry is changed.
